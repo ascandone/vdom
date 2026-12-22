@@ -3,22 +3,18 @@
   "private": true,
   "type": "module",
   "version": "0.0.0",
+  "exports": "./src/index.js",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview",
+    "dev": "pnpm --filter demo dev",
+    "build": "pnpm --filter demo build",
+    "preview": "pnpm --filter demo preview",
     "test": "vitest"
   },
   "devDependencies": {
-    "@tailwindcss/vite": "^4.3.5",
     "c8": "^12.0.0",
     "happy-dom": "^21.0.4",
     "prettier": "^3.10.3",
-    "tailwindcss": "^4.3.5",
     "vite": "^8.4.5",
     "vitest": "^5.1.2"
-  },
-  "dependencies": {
-    "@reduxjs/toolkit": "^2.16.0"
   }
 }

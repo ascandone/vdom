@@ -1,7 +1,6 @@
-import { createApp } from "../create-app";
+import { createApp, jsx } from "vdom";
 
 /** @jsx jsx */
-import jsx from "../jsx";
 
 function view(state, setState) {
   function handleIncrement() {

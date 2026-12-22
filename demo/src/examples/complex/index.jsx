@@ -1,10 +1,8 @@
 /** @jsx jsx */
-import jsx from "../../jsx";
-import { Vdom } from "../../virtual-dom";
+import { Vdom, jsx, memo } from "vdom";
 import "../../../style.css";
 import store from "./store";
 import { input, submit, toggle, delete_ } from "./reducers/main";
-import memo from "../../memoize-last";
 
 function Btn({ children, ...props }) {
   return (
