@@ -55,7 +55,7 @@ export class Vdom {
 
     const longestIndex = Math.max(
       lastVdom.children.length,
-      newVdom.children.length
+      newVdom.children.length,
     );
 
     for (let subIndex = longestIndex; subIndex >= 0; subIndex--) {
@@ -63,7 +63,7 @@ export class Vdom {
         node,
         subIndex,
         lastVdom.children[subIndex],
-        newVdom.children[subIndex]
+        newVdom.children[subIndex],
       );
     }
   }

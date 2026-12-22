@@ -31,7 +31,7 @@ function view(state, setState) {
   function handleToggle(id) {
     setState({
       todos: state.todos.map((todo) =>
-        todo.id !== id ? todo : { ...todo, completed: !todo.completed }
+        todo.id !== id ? todo : { ...todo, completed: !todo.completed },
       ),
     });
   }
