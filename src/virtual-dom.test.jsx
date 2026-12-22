@@ -330,7 +330,7 @@ describe("known bugs", () => {
     expect(root.textContent).toEqual("ab");
   });
 
-  test.fails("removing a text child", () => {
+  test("removing a text child", () => {
     const root = document.createElement("div");
 
     const vdom = new Vdom(root);

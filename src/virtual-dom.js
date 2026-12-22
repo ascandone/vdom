@@ -78,8 +78,8 @@ export class Vdom {
       const node = Vdom._newNode(newVdom);
       nodeParent.appendChild(node);
     } else if (lastVdom !== undefined && newVdom === undefined) {
-      if (lastVdom.props.ondelete) {
-        lastVdom.props?.ondelete();
+      if (typeof lastVdom !== "string") {
+        lastVdom.props.ondelete?.();
       }
 
       nodeParent.removeChild(nodeParent.childNodes[index]);
