@@ -29,7 +29,7 @@ export const mainSlice = createSlice({
     },
     toggle(state, { payload }) {
       state.todos = state.todos.map((todo) =>
-        todo.id !== payload ? todo : { ...todo, completed: !todo.completed }
+        todo.id !== payload ? todo : { ...todo, completed: !todo.completed },
       );
     },
     delete_(state, { payload }) {
