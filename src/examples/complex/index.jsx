@@ -10,7 +10,7 @@ function Btn({ children, ...props }) {
   return (
     <button
       {...props}
-      className="shadow bg-blue-800 text-white px-2 py-2 leading-none rounded mx-1"
+      className="shadow-sm bg-blue-800 text-white px-2 py-2 leading-none rounded-sm mx-1"
     >
       {children}
     </button>
@@ -43,7 +43,7 @@ function view(state) {
       >
         <input
           autofocus
-          className="border bg-gray-100 px-2 py-1 rounded"
+          className="border border-gray-200 bg-gray-100 px-2 py-1 rounded-sm"
           type="text"
           placeholder="write something"
           value={state.value}
