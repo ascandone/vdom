@@ -61,7 +61,7 @@ describe("initial render", () => {
       <div>
         <button></button>
         <hr />
-      </div>
+      </div>,
     );
 
     expect(root.firstChild.childNodes[0].nodeName).toEqual("BUTTON");
@@ -78,7 +78,7 @@ describe("initial render", () => {
         <button>
           <hr />
         </button>
-      </div>
+      </div>,
     );
 
     expect(root.firstChild.firstChild.firstChild.nodeName).toEqual("HR");
@@ -93,7 +93,7 @@ describe("initial render", () => {
       <div>
         <hr />
         hello
-      </div>
+      </div>,
     );
 
     expect(root.firstChild.firstChild.nodeName).toEqual("HR");
@@ -108,7 +108,7 @@ describe("initial render", () => {
     vdom.render(
       <div>
         <button x={42}></button>
-      </div>
+      </div>,
     );
 
     expect(root.firstChild.childNodes[0].x).toEqual(42);
@@ -199,7 +199,7 @@ describe("diffing children", () => {
     vdom.render(
       <ul>
         <li>first child</li>
-      </ul>
+      </ul>,
     );
 
     vdom.render(<ul></ul>);
@@ -215,7 +215,7 @@ describe("diffing children", () => {
       <ul>
         <li>first child</li>
         <li>second child</li>
-      </ul>
+      </ul>,
     );
 
     vdom.render(<ul></ul>);
@@ -232,14 +232,14 @@ describe("diffing children", () => {
         <li id="0">first child</li>
         <li id="1">second child</li>
         <li id="2">third child</li>
-      </ul>
+      </ul>,
     );
 
     vdom.render(
       <ul>
         <li id="0">first child</li>
         <li id="2">third child</li>
-      </ul>
+      </ul>,
     );
 
     expect(root.firstChild.childNodes.length).toEqual(2);
@@ -288,7 +288,7 @@ describe("lifcycle callbacks", () => {
     vdom.render(
       <div>
         <div oncreate={oncreate}></div>
-      </div>
+      </div>,
     );
 
     expect(oncreate).toBeCalledTimes(1);
@@ -303,7 +303,7 @@ describe("lifcycle callbacks", () => {
     vdom.render(
       <div>
         <div ondelete={ondelete}></div>
-      </div>
+      </div>,
     );
     vdom.render(<div></div>);
 
