@@ -324,7 +324,7 @@ describe("known bugs", () => {
       <ul>
         <li>a</li>
         <li>b</li>
-      </ul>
+      </ul>,
     );
 
     expect(root.textContent).toEqual("ab");
@@ -370,6 +370,33 @@ describe("known bugs", () => {
     expect(root.firstChild.className).toEqual("");
   });
 
+  test.fails("removing an event listener", () => {
+    const root = document.createElement("div");
+
+    const onClick = vi.fn();
+
+    const vdom = new Vdom(root);
+    vdom.render(<button onclick={onClick}></button>);
+    vdom.render(<button></button>);
+    root.firstChild.click();
+
+    expect(onClick).toBeCalledTimes(0);
+  });
+
+  test.fails("select value is applied on initial render", () => {
+    const root = document.createElement("div");
+
+    const vdom = new Vdom(root);
+    vdom.render(
+      <select value="b">
+        <option value="a"></option>
+        <option value="b"></option>
+      </select>,
+    );
+
+    expect(root.firstChild.value).toEqual("b");
+  });
+
   test.fails("undefined property is not stringified", () => {
     const root = document.createElement("div");
 
@@ -413,7 +440,7 @@ describe("known bugs", () => {
         <section>
           <span ondelete={ondelete}></span>
         </section>
-      </div>
+      </div>,
     );
     vdom.render(<div></div>);
 
