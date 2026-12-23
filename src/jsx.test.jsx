@@ -99,7 +99,7 @@ test("null should render empty text", () => {
 });
 
 // Known bug: remove `.fails` once fixed
-test.fails("deeply nested arrays as children", () => {
+test("deeply nested arrays as children", () => {
   expect(<div>{[["a", "b"]]}</div>).toEqual({
     nodeName: "div",
     props: {},

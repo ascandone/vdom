@@ -19,6 +19,6 @@ export default function jsx(nodeName, props, ...children) {
   return {
     nodeName,
     props: props != null ? props : {},
-    children: children.flat().map(normalizeChild),
+    children: children.flat(Infinity).map(normalizeChild),
   };
 }
