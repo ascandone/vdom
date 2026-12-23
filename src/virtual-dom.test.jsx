@@ -340,7 +340,7 @@ describe("known bugs", () => {
     expect(root.textContent).toEqual("");
   });
 
-  test.fails("component returning null at the root", () => {
+  test("component returning null at the root", () => {
     const root = document.createElement("div");
 
     const Empty = () => null;
@@ -351,7 +351,7 @@ describe("known bugs", () => {
     expect(root.textContent).toEqual("");
   });
 
-  test.fails("updating from a component that returned null", () => {
+  test("updating from a component that returned null", () => {
     const root = document.createElement("div");
 
     const Empty = () => null;
