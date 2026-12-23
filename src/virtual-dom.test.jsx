@@ -374,7 +374,7 @@ describe("known bugs", () => {
     expect(root.lastChild.textContent).toEqual("second");
   });
 
-  test.fails("removing a built-in property resets it", () => {
+  test("removing a built-in property resets it", () => {
     const root = document.createElement("div");
 
     const vdom = new Vdom(root);
@@ -384,7 +384,7 @@ describe("known bugs", () => {
     expect(root.firstChild.className).toEqual("");
   });
 
-  test.fails("removing an event listener", () => {
+  test("removing an event listener", () => {
     const root = document.createElement("div");
 
     const onClick = vi.fn();
