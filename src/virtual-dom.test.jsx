@@ -420,7 +420,7 @@ describe("known bugs", () => {
     expect(root.firstChild.className).toEqual("");
   });
 
-  test.fails("input value is restored after the user typed", () => {
+  test("input value is restored after the user typed", () => {
     const root = document.createElement("div");
 
     const vdom = new Vdom(root);
@@ -429,6 +429,17 @@ describe("known bugs", () => {
     vdom.render(<input value="state" />);
 
     expect(root.firstChild.value).toEqual("state");
+  });
+
+  test("input value is cleared after the user typed", () => {
+    const root = document.createElement("div");
+
+    const vdom = new Vdom(root);
+    vdom.render(<input value="" />);
+    root.firstChild.value = "typed";
+    vdom.render(<input value="" />);
+
+    expect(root.firstChild.value).toEqual("");
   });
 
   test.fails("ondelete is called when the node is replaced", () => {

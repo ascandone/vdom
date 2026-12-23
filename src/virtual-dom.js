@@ -41,7 +41,11 @@ export class Vdom {
     const node = nodeParent.childNodes[index];
     for (const propName in newVdom.props) {
       // ##PATCH
-      if (lastVdom.props[propName] !== newVdom.props[propName]) {
+      const isInputValue = propName === "value" || propName === "checked";
+      const currentValue = isInputValue
+        ? node[propName]
+        : lastVdom.props[propName];
+      if (currentValue !== newVdom.props[propName]) {
         node[propName] = newVdom.props[propName];
       }
     }
