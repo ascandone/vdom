@@ -442,7 +442,7 @@ describe("known bugs", () => {
     expect(root.firstChild.value).toEqual("");
   });
 
-  test.fails("ondelete is called when the node is replaced", () => {
+  test("ondelete is called when the node is replaced", () => {
     const root = document.createElement("div");
 
     const ondelete = vi.fn();

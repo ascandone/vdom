@@ -99,6 +99,9 @@ export class Vdom {
       ) {
         const node = Vdom._newNode(newVdom);
         nodeParent.childNodes[index].replaceWith(node);
+        if (typeof lastVdom !== "string") {
+          lastVdom.props.ondelete?.();
+        }
       } else {
         this._renderDiff(nodeParent, index, lastVdom, newVdom);
       }
