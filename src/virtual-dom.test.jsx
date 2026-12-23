@@ -340,11 +340,13 @@ describe("known bugs", () => {
     expect(root.textContent).toEqual("");
   });
 
-  test.fails("rendering null at the root", () => {
+  test.fails("component returning null at the root", () => {
     const root = document.createElement("div");
 
+    const Empty = () => null;
+
     const vdom = new Vdom(root);
-    vdom.render(null);
+    vdom.render(<Empty />);
 
     expect(root.textContent).toEqual("");
   });
