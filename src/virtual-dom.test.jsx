@@ -411,10 +411,39 @@ describe("known bugs", () => {
     expect(root.firstChild.value).toEqual("b");
   });
 
+  test.fails("select value is applied when its option is added", () => {
+    const root = document.createElement("div");
+
+    const vdom = new Vdom(root);
+    vdom.render(
+      <select value="a">
+        <option value="a"></option>
+      </select>,
+    );
+    vdom.render(
+      <select value="b">
+        <option value="a"></option>
+        <option value="b"></option>
+      </select>,
+    );
+
+    expect(root.firstChild.value).toEqual("b");
+  });
+
   test("undefined property is not stringified", () => {
     const root = document.createElement("div");
 
     const vdom = new Vdom(root);
+    vdom.render(<div className={undefined}></div>);
+
+    expect(root.firstChild.className).toEqual("");
+  });
+
+  test.fails("updating a property to undefined resets it", () => {
+    const root = document.createElement("div");
+
+    const vdom = new Vdom(root);
+    vdom.render(<div className="cls"></div>);
     vdom.render(<div className={undefined}></div>);
 
     expect(root.firstChild.className).toEqual("");
@@ -454,6 +483,20 @@ describe("known bugs", () => {
     expect(ondelete).toBeCalledTimes(1);
   });
 
+  test.fails("ondelete is called before the node is replaced", () => {
+    const root = document.createElement("div");
+
+    let nodeName;
+
+    const vdom = new Vdom(root);
+    vdom.render(
+      <div ondelete={() => (nodeName = root.firstChild.nodeName)}></div>,
+    );
+    vdom.render(<p></p>);
+
+    expect(nodeName).toEqual("DIV");
+  });
+
   test.fails("ondelete is called on descendants of a removed node", () => {
     const root = document.createElement("div");
 
@@ -468,6 +511,22 @@ describe("known bugs", () => {
       </div>,
     );
     vdom.render(<div></div>);
+
+    expect(ondelete).toBeCalledTimes(1);
+  });
+
+  test.fails("ondelete is called on descendants of a replaced node", () => {
+    const root = document.createElement("div");
+
+    const ondelete = vi.fn();
+
+    const vdom = new Vdom(root);
+    vdom.render(
+      <section>
+        <span ondelete={ondelete}></span>
+      </section>,
+    );
+    vdom.render(<p></p>);
 
     expect(ondelete).toBeCalledTimes(1);
   });
