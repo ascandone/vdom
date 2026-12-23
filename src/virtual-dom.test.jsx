@@ -351,6 +351,18 @@ describe("known bugs", () => {
     expect(root.textContent).toEqual("");
   });
 
+  test.fails("updating from a component that returned null", () => {
+    const root = document.createElement("div");
+
+    const Empty = () => null;
+
+    const vdom = new Vdom(root);
+    vdom.render(<Empty />);
+    vdom.render(<div>hello</div>);
+
+    expect(root.textContent).toEqual("hello");
+  });
+
   test.fails("updating when the root already had content", () => {
     const root = document.createElement("div");
     root.innerHTML = "<p>loading</p>";
