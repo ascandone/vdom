@@ -13,12 +13,12 @@ function normalizeChild(node) {
 
 export default function jsx(nodeName, props, ...children) {
   if (typeof nodeName === "function") {
-    return nodeName({ ...props, children });
+    return normalizeChild(nodeName({ ...props, children }));
   }
 
   return {
     nodeName,
     props: props != null ? props : {},
-    children: children.flat().map(normalizeChild),
+    children: children.flat(Infinity).map(normalizeChild),
   };
 }

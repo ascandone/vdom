@@ -310,3 +310,245 @@ describe("lifcycle callbacks", () => {
     expect(ondelete).toBeCalledTimes(1);
   });
 });
+
+// Each test asserts the CORRECT behavior and is marked `test.fails`, so it
+// passes while the bug exists. Once a bug is fixed its test turns red: drop
+// `.fails` to keep it as a regression test.
+describe("known bugs", () => {
+  test("appending many children keeps their order", () => {
+    const root = document.createElement("div");
+
+    const vdom = new Vdom(root);
+    vdom.render(<ul></ul>);
+    vdom.render(
+      <ul>
+        <li>a</li>
+        <li>b</li>
+      </ul>,
+    );
+
+    expect(root.textContent).toEqual("ab");
+  });
+
+  test("removing a text child", () => {
+    const root = document.createElement("div");
+
+    const vdom = new Vdom(root);
+    vdom.render(<div>hello</div>);
+    vdom.render(<div></div>);
+
+    expect(root.textContent).toEqual("");
+  });
+
+  test("component returning null at the root", () => {
+    const root = document.createElement("div");
+
+    const Empty = () => null;
+
+    const vdom = new Vdom(root);
+    vdom.render(<Empty />);
+
+    expect(root.textContent).toEqual("");
+  });
+
+  test("updating from a component that returned null", () => {
+    const root = document.createElement("div");
+
+    const Empty = () => null;
+
+    const vdom = new Vdom(root);
+    vdom.render(<Empty />);
+    vdom.render(<div>hello</div>);
+
+    expect(root.textContent).toEqual("hello");
+  });
+
+  test.fails("updating when the root already had content", () => {
+    const root = document.createElement("div");
+    root.innerHTML = "<p>loading</p>";
+
+    const vdom = new Vdom(root);
+    vdom.render(<div>first</div>);
+    vdom.render(<div>second</div>);
+
+    expect(root.lastChild.textContent).toEqual("second");
+  });
+
+  test("removing a built-in property resets it", () => {
+    const root = document.createElement("div");
+
+    const vdom = new Vdom(root);
+    vdom.render(<div className="cls"></div>);
+    vdom.render(<div></div>);
+
+    expect(root.firstChild.className).toEqual("");
+  });
+
+  test("removing an event listener", () => {
+    const root = document.createElement("div");
+
+    const onClick = vi.fn();
+
+    const vdom = new Vdom(root);
+    vdom.render(<button onclick={onClick}></button>);
+    vdom.render(<button></button>);
+    root.firstChild.click();
+
+    expect(onClick).toBeCalledTimes(0);
+  });
+
+  test.fails("select value is applied on initial render", () => {
+    const root = document.createElement("div");
+
+    const vdom = new Vdom(root);
+    vdom.render(
+      <select value="b">
+        <option value="a"></option>
+        <option value="b"></option>
+      </select>,
+    );
+
+    expect(root.firstChild.value).toEqual("b");
+  });
+
+  test.fails("select value is applied when its option is added", () => {
+    const root = document.createElement("div");
+
+    const vdom = new Vdom(root);
+    vdom.render(
+      <select value="a">
+        <option value="a"></option>
+      </select>,
+    );
+    vdom.render(
+      <select value="b">
+        <option value="a"></option>
+        <option value="b"></option>
+      </select>,
+    );
+
+    expect(root.firstChild.value).toEqual("b");
+  });
+
+  test("undefined property is not stringified", () => {
+    const root = document.createElement("div");
+
+    const vdom = new Vdom(root);
+    vdom.render(<div className={undefined}></div>);
+
+    expect(root.firstChild.className).toEqual("");
+  });
+
+  test.fails("updating a property to undefined resets it", () => {
+    const root = document.createElement("div");
+
+    const vdom = new Vdom(root);
+    vdom.render(<div className="cls"></div>);
+    vdom.render(<div className={undefined}></div>);
+
+    expect(root.firstChild.className).toEqual("");
+  });
+
+  test("input value is restored after the user typed", () => {
+    const root = document.createElement("div");
+
+    const vdom = new Vdom(root);
+    vdom.render(<input value="state" />);
+    root.firstChild.value = "typed";
+    vdom.render(<input value="state" />);
+
+    expect(root.firstChild.value).toEqual("state");
+  });
+
+  test("input value is cleared after the user typed", () => {
+    const root = document.createElement("div");
+
+    const vdom = new Vdom(root);
+    vdom.render(<input value="" />);
+    root.firstChild.value = "typed";
+    vdom.render(<input value="" />);
+
+    expect(root.firstChild.value).toEqual("");
+  });
+
+  test("ondelete is called when the node is replaced", () => {
+    const root = document.createElement("div");
+
+    const ondelete = vi.fn();
+
+    const vdom = new Vdom(root);
+    vdom.render(<div ondelete={ondelete}></div>);
+    vdom.render(<p></p>);
+
+    expect(ondelete).toBeCalledTimes(1);
+  });
+
+  test.fails("ondelete is called before the node is replaced", () => {
+    const root = document.createElement("div");
+
+    let nodeName;
+
+    const vdom = new Vdom(root);
+    vdom.render(
+      <div ondelete={() => (nodeName = root.firstChild.nodeName)}></div>,
+    );
+    vdom.render(<p></p>);
+
+    expect(nodeName).toEqual("DIV");
+  });
+
+  test.fails("ondelete is called on descendants of a removed node", () => {
+    const root = document.createElement("div");
+
+    const ondelete = vi.fn();
+
+    const vdom = new Vdom(root);
+    vdom.render(
+      <div>
+        <section>
+          <span ondelete={ondelete}></span>
+        </section>
+      </div>,
+    );
+    vdom.render(<div></div>);
+
+    expect(ondelete).toBeCalledTimes(1);
+  });
+
+  test.fails("ondelete is called on descendants of a replaced node", () => {
+    const root = document.createElement("div");
+
+    const ondelete = vi.fn();
+
+    const vdom = new Vdom(root);
+    vdom.render(
+      <section>
+        <span ondelete={ondelete}></span>
+      </section>,
+    );
+    vdom.render(<p></p>);
+
+    expect(ondelete).toBeCalledTimes(1);
+  });
+
+  test.fails("oncreate is called after the node is attached", () => {
+    const root = document.createElement("div");
+
+    let attached;
+
+    const vdom = new Vdom(root);
+    vdom.render(<div oncreate={() => (attached = root.hasChildNodes())}></div>);
+
+    expect(attached).toEqual(true);
+  });
+
+  test.fails("rendering from inside oncreate", () => {
+    const root = document.createElement("div");
+
+    const vdom = new Vdom(root);
+    vdom.render(<div oncreate={() => vdom.render(<div>second</div>)}></div>);
+
+    expect(root.childNodes.length).toEqual(1);
+    expect(root.textContent).toEqual("second");
+  });
+});

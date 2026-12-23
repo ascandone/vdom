@@ -20,7 +20,7 @@ export class Vdom {
         }
 
         // ##PATCH
-        node[propName] = vdom.props[propName];
+        node[propName] = vdom.props[propName] ?? "";
       }
 
       for (const vchild of vdom.children) {
@@ -41,7 +41,11 @@ export class Vdom {
     const node = nodeParent.childNodes[index];
     for (const propName in newVdom.props) {
       // ##PATCH
-      if (lastVdom.props[propName] !== newVdom.props[propName]) {
+      const isInputValue = propName === "value" || propName === "checked";
+      const currentValue = isInputValue
+        ? node[propName]
+        : lastVdom.props[propName];
+      if (currentValue !== newVdom.props[propName]) {
         node[propName] = newVdom.props[propName];
       }
     }
@@ -49,7 +53,11 @@ export class Vdom {
     for (const propName in lastVdom.props) {
       // ##PATCH
       if (!(propName in newVdom.props)) {
-        delete node[propName];
+        if (Object.hasOwn(node, propName)) {
+          delete node[propName];
+        } else {
+          node[propName] = "";
+        }
       }
     }
 
@@ -58,10 +66,10 @@ export class Vdom {
       newVdom.children.length,
     );
 
-    for (let subIndex = longestIndex; subIndex >= 0; subIndex--) {
+    for (let subIndex = 0; subIndex < longestIndex; subIndex++) {
       this._renderRec(
         node,
-        subIndex,
+        Math.min(subIndex, newVdom.children.length),
         lastVdom.children[subIndex],
         newVdom.children[subIndex],
       );
@@ -78,8 +86,8 @@ export class Vdom {
       const node = Vdom._newNode(newVdom);
       nodeParent.appendChild(node);
     } else if (lastVdom !== undefined && newVdom === undefined) {
-      if (lastVdom.props.ondelete) {
-        lastVdom.props?.ondelete();
+      if (typeof lastVdom !== "string") {
+        lastVdom.props.ondelete?.();
       }
 
       nodeParent.removeChild(nodeParent.childNodes[index]);
@@ -91,6 +99,9 @@ export class Vdom {
       ) {
         const node = Vdom._newNode(newVdom);
         nodeParent.childNodes[index].replaceWith(node);
+        if (typeof lastVdom !== "string") {
+          lastVdom.props.ondelete?.();
+        }
       } else {
         this._renderDiff(nodeParent, index, lastVdom, newVdom);
       }
