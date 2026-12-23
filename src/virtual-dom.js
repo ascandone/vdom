@@ -58,10 +58,10 @@ export class Vdom {
       newVdom.children.length,
     );
 
-    for (let subIndex = longestIndex; subIndex >= 0; subIndex--) {
+    for (let subIndex = 0; subIndex < longestIndex; subIndex++) {
       this._renderRec(
         node,
-        subIndex,
+        Math.min(subIndex, newVdom.children.length),
         lastVdom.children[subIndex],
         newVdom.children[subIndex],
       );

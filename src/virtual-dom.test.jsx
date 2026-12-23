@@ -315,7 +315,7 @@ describe("lifcycle callbacks", () => {
 // passes while the bug exists. Once a bug is fixed its test turns red: drop
 // `.fails` to keep it as a regression test.
 describe("known bugs", () => {
-  test.fails("appending many children keeps their order", () => {
+  test("appending many children keeps their order", () => {
     const root = document.createElement("div");
 
     const vdom = new Vdom(root);
