@@ -20,7 +20,7 @@ export class Vdom {
         }
 
         // ##PATCH
-        node[propName] = vdom.props[propName];
+        node[propName] = vdom.props[propName] ?? "";
       }
 
       for (const vchild of vdom.children) {

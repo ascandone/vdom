@@ -411,7 +411,7 @@ describe("known bugs", () => {
     expect(root.firstChild.value).toEqual("b");
   });
 
-  test.fails("undefined property is not stringified", () => {
+  test("undefined property is not stringified", () => {
     const root = document.createElement("div");
 
     const vdom = new Vdom(root);
